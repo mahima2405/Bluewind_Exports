@@ -9,11 +9,24 @@
 </head>
 <body>
 <div id="navbar"></div>
+
 <script>
     fetch('/frontHeader.html')
-        .then(res => res.text())
-        .then(data => document.getElementById('navbar').innerHTML = data);
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        // Load Bootstrap JS AFTER navbar is injected
+        const jq = document.createElement('script');
+        jq.src = "https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js";
+        document.body.appendChild(jq);
+
+        const bs = document.createElement('script');
+        bs.src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js";
+        document.body.appendChild(bs);
+      });
 </script>
+
 <br>
 <br>
 
@@ -45,11 +58,16 @@
                     info@bluewindexports.com
                 </a>
             </p>
+            <p>
+                <a href="mailto:sales@bluewindexports.com">
+                    sales@bluewindexports.com
+                </a>
+            </p>
 
             <h4>Contact Details</h4>
             <p>
                 Phone: <a href="tel:+919993413339">+91 9993413339</a><br>
-                Mobile: <a href="tel:+919589405999">+91 9589405999</a>
+                Mobile: <a href="tel:+918871671611">+91 8871671611</a>
             </p>
             <h4>Follow Us</h4>
             <p>
@@ -58,6 +76,7 @@
                    target="_blank">
                     @bluewind_exports
                 </a>
+
             </p>
 
         </div>
@@ -75,17 +94,20 @@
             Have questions about our export or import services?
             Our team is ready to assist you with reliable global trade solutions.
         </p>
-        <a href="Contact.html" class="get-in-touch-btn">
-            Contact Us
+        <a href="/enquiry" class="get-in-touch-btn">
+            Enquiry Now
         </a>
     </div>
 </section>
 
 
 
-<iframe
-        src="/frontFooter.html"
-        style="width:100%; height:380px; border:none; display:block;">
-</iframe>
+<div id="footer"></div>
+
+<script>
+    fetch('/frontFooter.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('footer').innerHTML = html);
+</script>
 </body>
 </html>

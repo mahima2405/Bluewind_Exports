@@ -10,11 +10,24 @@
 <body>
 
 <div id="navbar"></div>
+
 <script>
     fetch('/frontHeader.html')
-        .then(res => res.text())
-        .then(data => document.getElementById('navbar').innerHTML = data);
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        // Load Bootstrap JS AFTER navbar is injected
+        const jq = document.createElement('script');
+        jq.src = "https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js";
+        document.body.appendChild(jq);
+
+        const bs = document.createElement('script');
+        bs.src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js";
+        document.body.appendChild(bs);
+      });
 </script>
+
 <br>
 <br>
 
@@ -50,10 +63,12 @@
 
 
 
+<div id="footer"></div>
 
-<iframe
-        src="/frontFooter.html"
-        style="width:100%; height:380px; border:none; display:block;">
-</iframe>
+<script>
+    fetch('/frontFooter.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('footer').innerHTML = html);
+</script>
 </body>
 </html>

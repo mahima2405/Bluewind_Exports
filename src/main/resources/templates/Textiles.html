@@ -11,11 +11,24 @@
 </head>
 <body>
 <div id="navbar"></div>
+
 <script>
     fetch('/frontHeader.html')
-        .then(res => res.text())
-        .then(data => document.getElementById('navbar').innerHTML = data);
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        // Load Bootstrap JS AFTER navbar is injected
+        const jq = document.createElement('script');
+        jq.src = "https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js";
+        document.body.appendChild(jq);
+
+        const bs = document.createElement('script');
+        bs.src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js";
+        document.body.appendChild(bs);
+      });
 </script>
+
 <br>
 <br>
 
@@ -31,42 +44,42 @@
 
             <!-- CARD 1 -->
             <div class="product-card">
-                <img src="/cotton.jpg" alt="Cotton Fabrics">
+                <img src="/images/cotton.jpg" alt="Cotton Fabrics">
                 <h4>Cotton Fabrics</h4>
                 <p>High-quality cotton fabrics for apparel and home use</p>
             </div>
 
             <!-- CARD 2 -->
             <div class="product-card">
-                <img src="/synthetic.jpg" alt="Synthetic Fabrics">
+                <img src="/images/synthetic.jpg" alt="Synthetic Fabrics">
                 <h4>Synthetic & Blended Fabrics</h4>
                 <p>Durable polyester, viscose & blended materials</p>
             </div>
 
             <!-- CARD 3 -->
             <div class="product-card">
-                <img src="/home-textile.jpg" alt="Home Textiles">
+                <img src="/images/home-textile.jpg" alt="Home Textiles">
                 <h4>Home Textiles</h4>
                 <p>Bedsheets, Towels, Curtains & Furnishing Fabrics</p>
             </div>
 
             <!-- CARD 4 -->
             <div class="product-card">
-                <img src="/garments.jpg" alt="Readymade Garments">
+                <img src="/images/garments.jpg" alt="Readymade Garments">
                 <h4>Readymade Garments</h4>
                 <p>Men’s, Women’s & Kids Wear for Global Markets</p>
             </div>
 
             <!-- CARD 5 -->
             <div class="product-card">
-                <img src="/yarn.jpg" alt="Yarn">
+                <img src="/images/yarn.jpg" alt="Yarn">
                 <h4>Yarn</h4>
                 <p>Cotton & Synthetic Yarn for Textile Manufacturing</p>
             </div>
 
             <!-- CARD 6 -->
             <div class="product-card">
-                <img src="/raw-material.jpg" alt="Textile Raw Materials">
+                <img src="/images/raw-material.jpg" alt="Textile Raw Materials">
                 <h4>Textile Raw Materials</h4>
                 <p>Fibers & Inputs for Garment & Fabric Production</p>
             </div>
@@ -77,10 +90,12 @@
 
 
 
+<div id="footer"></div>
 
-<iframe
-        src="/frontFooter.html"
-        style="width:100%; height:380px; border:none; display:block;">
-</iframe>
+<script>
+    fetch('/frontFooter.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('footer').innerHTML = html);
+</script>
 </body>
 </html>

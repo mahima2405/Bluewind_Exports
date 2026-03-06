@@ -1,5 +1,6 @@
 package com.bluewind.exports.controller;
 
+import com.bluewind.exports.config.AdminConfig;
 import com.bluewind.exports.repository.EnquiryRepository;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,11 +17,8 @@ import org.springframework.beans.factory.annotation.Value;
 @RequestMapping("/admin")
 public class AdminController {
 
-    @Value("${admin.username}")
-    private String adminUser;
-
-    @Value("${admin.password}")
-    private String adminPass;
+    @Autowired
+    private AdminConfig adminConfig;
 
     @Autowired
     private EnquiryRepository enquiryRepository;
@@ -42,7 +40,8 @@ public class AdminController {
             @RequestParam String password,
             HttpSession session) {
 
-        if (adminUser.equals(username) && adminPass.equals(password)) {
+
+        if (adminConfig.getUsername().equals(username) && adminConfig.getPassword().equals(password)) {
             session.setAttribute("ADMIN", true);
             return "redirect:/admin/enquiries";
         }

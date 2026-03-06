@@ -10,12 +10,25 @@
 </head>
 <body>
 
-<<div id="navbar"></div>
+<div id="navbar"></div>
+
 <script>
     fetch('/frontHeader.html')
-        .then(res => res.text())
-        .then(data => document.getElementById('navbar').innerHTML = data);
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        // Load Bootstrap JS AFTER navbar is injected
+        const jq = document.createElement('script');
+        jq.src = "https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js";
+        document.body.appendChild(jq);
+
+        const bs = document.createElement('script');
+        bs.src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js";
+        document.body.appendChild(bs);
+      });
 </script>
+
 <br>
 <br>
 
@@ -34,7 +47,7 @@
     <div class="container">
 
         <!-- ===== AGRICULTURAL & FOOD PRODUCTS ===== -->
-        <section class="product-section">
+        <section class="product-section light-bg" >
             <div class="container">
 
                 <h2 class="section-title">Agricultural & Food Products</h2>
@@ -50,7 +63,7 @@
 
                     <!-- CARD 2 -->
                     <div class="product-card">
-                        <img src="/images/pulses.png" alt="Indian Liquor">
+                        <img src="/images/pulse.png" alt="Indian Liquor">
                         <h4> Pulses & Lentils</h4>
                         <p>Chickpeas kabuli desi, Toor dal, Moong dal, Masoor lentils, Pulses close up</p>
                     </div>
@@ -65,14 +78,14 @@
 
                     <!-- CARD 4 -->
                     <div class="product-card">
-                        <img src="/images/Dehydra.png" alt="Tissue">
+                        <img src="/Images/Dehydrate.png" alt="Tissue">
                         <h4>Dehydrated Food </h4>
                         <p>Dehydrated food products, Dried vegetables fruits, Food dehydration process</p>
                     </div>
 
                     <!-- CARD 5 -->
                     <div class="product-card">
-                        <img src="/images/sp.png" alt="Spices">
+                        <img src="/Images/sp.png" alt="Spices">
                         <h4>Spices</h4>
                         <p>Whole & Ground Spices</p>
                     </div>
@@ -143,7 +156,7 @@
 
 
         <!-- ===== AUTO COMPONENTS & ENGINEERING GOODS ===== -->
-        <section class="product-section">
+        <section class="product-section light-bg" >
             <div class="container">
 
                 <h2 class="section-title">Auto Components & Engineering Goods</h2>
@@ -197,7 +210,7 @@
         </section>
 
         <!-- ===== MISCELLANEOUS MANUFACTURED ARTICLES ===== -->
-        <section class="product-section">
+        <section class="product-section light-bg" >
             <div class="container">
 
                 <h2 class="section-title">Miscellaneous Manufactured Articles</h2>
@@ -255,9 +268,12 @@
 </section>
 
 
-<iframe
-        src="/frontFooter.html"
-        style="width:100%; height:380px; border:none; display:block;">
-</iframe>
+<div id="footer"></div>
+
+<script>
+    fetch('/frontFooter.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('footer').innerHTML = html);
+</script>
 </body>
 </html>
